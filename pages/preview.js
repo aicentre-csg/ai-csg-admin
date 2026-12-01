@@ -44,6 +44,15 @@ function PreviewEntry({ item, index }) {
       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '1rem', marginBottom: '0.6rem' }}>
         <h2 style={{ margin: 0, fontSize: '1.05rem' }}>{label}</h2>
         {item.fallback && <span style={{ color: '#777', fontSize: '0.85rem' }}>summary only</span>}
+        {!item.fallback && (
+          <span style={{
+            fontSize: '0.85rem', padding: '0.15rem 0.5rem', borderRadius: 999,
+            background: content.send_messages === false ? '#eee' : '#eaf7ee',
+            color: content.send_messages === false ? '#555' : '#1f883d',
+          }}>
+            {content.send_messages === false ? 'Not announced' : 'Will be announced (e-mail + social)'}
+          </span>
+        )}
       </div>
 
       {item.section === 'news' && (

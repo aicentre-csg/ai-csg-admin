@@ -133,6 +133,14 @@ export default function ReviewPage() {
         {!pr && !loading && <p style={{ margin: '0.75rem 0 0', color: '#555' }}>No pending admin PR.</p>}
 
         {pr && (
+          <div style={{ marginTop: '0.75rem', padding: '0.75rem 1rem', background: '#fff8c5', border: '1px solid #d4a72c', borderRadius: 6, lineHeight: 1.45 }}>
+            <strong>Before you publish:</strong> once merged, every new or edited entry is sent to the mailing list by e-mail
+            and posted to social media (Bluesky, Mastodon), unless it has <code>send_messages: false</code>. Check the preview badges;
+            entries marked &quot;Not announced&quot; are skipped.
+          </div>
+        )}
+
+        {pr && (
           <div style={{ marginTop: '0.75rem' }}>
             <p style={{ margin: '0 0 0.5rem' }}>
               <a href={pr.url} target="_blank" rel="noreferrer"><strong>PR #{pr.number}</strong> - {pr.title}</a>
@@ -149,7 +157,7 @@ export default function ReviewPage() {
                 Open preview
               </a>
               <button
-                onClick={() => postDecision('/api/merge', `Approve and publish PR #${pr.number}?`, (data) => `Approved PR #${data.prNumber}. The live site will rebuild shortly.`)}
+                onClick={() => postDecision('/api/merge', `Approve and publish PR #${pr.number}? New and edited entries without send_messages: false will be e-mailed to the list and posted to social media.`, (data) => `Approved PR #${data.prNumber}. The live site will rebuild shortly.`)}
                 disabled={loading}
                 style={{ padding: '0.5rem 0.9rem', background: '#1f883d', color: '#fff', border: 'none', borderRadius: 6, cursor: 'pointer' }}
               >
