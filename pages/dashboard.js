@@ -82,6 +82,7 @@ export default function Dashboard() {
   const [token, setToken] = useState(null);
   const [section, setSection] = useState('news');
   const [values, setValues] = useState({});
+  const [notifyEmail, setNotifyEmail] = useState(true);
   const [status, setStatus] = useState('');
   const [error, setError] = useState('');
   const [pr, setPr] = useState(null);
@@ -119,6 +120,7 @@ export default function Dashboard() {
       if (field.type === 'datetime') initialValues[timeKey(field.name)] = '';
     });
     setValues(initialValues);
+    setNotifyEmail(true);
     setStatus('');
     setError('');
   }, [section]);
@@ -148,6 +150,9 @@ export default function Dashboard() {
       }
     });
 
+    // Default is to include the item in the next mailing-list e-mail; only store the flag when switched off.
+    if (!notifyEmail) built.send_messages = false;
+
     const payload = { section };
     if (section === 'publications') {
       payload.publication = built;
@@ -169,6 +174,7 @@ export default function Dashboard() {
       const prBit = data.prUrl ? ` Queued in PR #${data.prNumber}.` : '';
       setStatus(`Saved to draft branch.${prBit}`);
       setValues((current) => Object.fromEntries(Object.keys(current).map((key) => [key, ''])));
+      setNotifyEmail(true);
       refreshPr();
     } else {
       setStatus('');
@@ -370,6 +376,21 @@ export default function Dashboard() {
           );
         })}
 
+        <label
+          style={{
+            display: 'flex', alignItems: 'center', gap: '0.6rem', padding: '0.75rem 1rem', borderRadius: 6,
+            border: `1px solid ${notifyEmail ? '#1f883d' : '#d0d7de'}`, background: notifyEmail ? '#eaf7ee' : '#f6f8fa',
+          }}
+        >
+          <input type="checkbox" checked={notifyEmail} onChange={(event) => setNotifyEmail(event.target.checked)} />
+          <span>
+            <strong>{notifyEmail ? 'Announce by e-mail and social media after publishing' : 'Not announced (no e-mail, no social post)'}</strong>
+            <span style={{ display: 'block', color: '#555', fontSize: '0.85rem' }}>
+              Untick for minor changes such as typo fixes. Saved as <code>send_messages: false</code>.
+            </span>
+          </span>
+        </label>
+
         <button type="submit" style={{ padding: '0.75rem', background: '#0070f3', color: '#fff', border: 'none', borderRadius: 6, cursor: 'pointer' }}>
           Save to GitHub
         </button>
@@ -384,6 +405,7 @@ export default function Dashboard() {
           <li>Edits commit to a shared draft branch and are queued in a single open pull request.</li>
           <li>Use <strong>Open preview</strong> to view the submitted entry in a simple organised format.</li>
           <li>Click <strong>Confirm</strong> to send the queued changes to the review dashboard, or <strong>Cancel</strong> to discard them.</li>
+          <li>The <strong>announce</strong> checkbox is ticked by default: once the PR is merged, the entry is e-mailed to the mailing list and posted to social media. Untick it to stay silent.</li>
           <li>Publication fields are provided and will be converted to a YAML entry automatically - no raw YAML required.</li>
         </ul>
         <div style={{ marginTop: '1rem' }}>
