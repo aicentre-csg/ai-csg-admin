@@ -78,6 +78,13 @@ export default function LoginPage() {
           <li>Publications</li>
         </ul>
       </div>
+      <footer style={{ marginTop: '2rem', color: '#777', fontSize: '0.8rem' }}>
+        Version{' '}
+        <code>{process.env.NEXT_PUBLIC_COMMIT_SHA ? process.env.NEXT_PUBLIC_COMMIT_SHA.slice(0, 7) : 'local build'}</code>
+        {process.env.NEXT_PUBLIC_COMMIT_REF && <> ({process.env.NEXT_PUBLIC_COMMIT_REF})</>}
+        {process.env.NEXT_PUBLIC_COMMIT_MESSAGE && <> - {process.env.NEXT_PUBLIC_COMMIT_MESSAGE.split('\n')[0]}</>}
+        {' '}- built {process.env.NEXT_PUBLIC_BUILD_TIME}
+      </footer>
     </div>
   );
 }
